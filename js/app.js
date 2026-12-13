@@ -154,7 +154,7 @@
     g.fillStyle = '#ffffff';
     g.font = '700 66px Fredoka, Nunito, sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('CALL CENTER', 572, 68);
+    g.fillText('RAYL CALL CENTER', 572, 68);
   });
 
   var boardTex = canvasTex(512, 320, function (g) {
