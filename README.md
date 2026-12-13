@@ -1,16 +1,31 @@
 # Simulasi Call Center
 
+![Banner Rayl Call Center](assets/banner.webp)
+
 Simulasi 3D call center (12 agent) berbasis Three.js. Proyek ini adalah static site murni — tidak perlu build step.
 
 ## Struktur
 
 ```
-index.html                  Shell HTML + elemen UI (kecil)
+index.html                  Shell HTML + elemen UI + meta tag (kecil)
 css/style.css               Semua CSS
 js/vendor/three.r186.min.js Three.js r186 (bundle khusus: core + OrbitControls)
 js/app.js                   Logika simulasi
+assets/banner.webp          Banner 1200×900 untuk README & og:image
 vercel.json                 Header cache untuk aset vendor
 ```
+
+## Metadata & preview sosial
+
+`index.html` sudah memuat `description`, `theme-color`, Open Graph (`og:title`, `og:description`, `og:image`, dimensi gambar), dan Twitter Card. Banner yang dipakai adalah `assets/banner.webp` (1200×900).
+
+Path `og:image` masih relatif. Untuk hasil maksimal di WhatsApp/X/LinkedIn setelah deploy, ganti nilai `og:image` dan `twitter:image` menjadi URL absolut, misalnya:
+
+```html
+<meta property="og:image" content="https://<domain-anda>.vercel.app/assets/banner.webp" />
+```
+
+Tambahkan pula `og:url` dengan URL halaman jika ingin canonical share.
 
 ## Deploy ke Vercel
 
