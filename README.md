@@ -11,21 +11,29 @@ index.html                  Shell HTML + elemen UI + meta tag (kecil)
 css/style.css               Semua CSS
 js/vendor/three.r186.min.js Three.js r186 (bundle khusus: core + OrbitControls)
 js/app.js                   Logika simulasi
-assets/banner.webp          Banner 1200×900 untuk README & og:image
+assets/banner.webp          Banner asli 1200×900 (ditampilkan di README)
+assets/banner-og.jpg        Preview WA/OG: 1200×630, JPEG ~187 KB
 vercel.json                 Header cache untuk aset vendor
 ```
 
 ## Metadata & preview sosial
 
-`index.html` sudah memuat `description`, `theme-color`, Open Graph (`og:title`, `og:description`, `og:image`, dimensi gambar), dan Twitter Card. Banner yang dipakai adalah `assets/banner.webp` (1200×900).
+`index.html` sudah memuat `description`, `theme-color`, Open Graph (`og:title`, `og:description`, `og:image`, dimensi gambar) dan Twitter Card.
 
-Path `og:image` masih relatif. Untuk hasil maksimal di WhatsApp/X/LinkedIn setelah deploy, ganti nilai `og:image` dan `twitter:image` menjadi URL absolut, misalnya:
+Untuk preview WhatsApp, **jangan pakai `banner.webp`**: WhatsApp tidak konsisten mendukung WebP. Gunakan `assets/banner-og.jpg` (1200×630, ~187 KB, JPEG) — sudah sesuai rekomendasi WhatsApp (≥300 px lebar, rasio ≤4:1, <600 KB).
+
+**WAJIB sebelum share:** ganti `PLACEHOLDER_VERCEL_DOMAIN` di `index.html` dengan domain Vercel Anda pada `og:image:secure_url` dan `twitter:image`. WhatsApp perlu URL gambar absolut HTTPS yang dapat diakses publik; path relatif sering diabaikan.
+
+Contoh setelah deploy di `https://office-simulation.vercel.app`:
 
 ```html
-<meta property="og:image" content="https://<domain-anda>.vercel.app/assets/banner.webp" />
+<meta property="og:image" content="https://office-simulation.vercel.app/assets/banner-og.jpg" />
+<meta property="og:image:secure_url" content="https://office-simulation.vercel.app/assets/banner-og.jpg" />
+<meta name="twitter:image" content="https://office-simulation.vercel.app/assets/banner-og.jpg" />
+<meta property="og:url" content="https://office-simulation.vercel.app/" />
 ```
 
-Tambahkan pula `og:url` dengan URL halaman jika ingin canonical share.
+Tambahkan `og:url` dengan URL halaman jika ingin canonical share. WhatsApp juga meng-cache preview (~24 jam); setelah mengubah meta, hapus cache dengan WhatsApp URL Debugger atau kirim ke nomor lain / tunggu beberapa saat.
 
 ## Deploy ke Vercel
 
